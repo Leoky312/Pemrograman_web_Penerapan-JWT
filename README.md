@@ -13,9 +13,9 @@ Aplikasi web manajemen kos berbasis **PHP Native Modern** yang dibangun mengguna
 
 | No | Nama Anggota | NIM | Peran Utama & Modul | Branch Git Fitur |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **Anggota 1** | *(NIM Anggota 1)* | **Core Architecture & Master Kamar** (Router, PDO, Layout Dasar, CRUD Kamar) | `feat/core-kamar` |
-| **2** | **Anggota 2** | *(NIM Anggota 2)* | **Relasi Bisnis & Modul Penghuni** (JOIN Query, Check-in/Checkout, Validasi NIK & Kontak) | `feat/penghuni-relasi` |
-| **3** | **Anggota 3** | *(NIM Anggota 3)* | **Dashboard Analytics, Filter & QA** (Ringkasan Statistik Omzet, Search Kamar, Error 404/422, Dokumentasi) | `feat/dashboard-polish` |
+| **1** | **Anggota 1** | *202410370110190* | **Core Architecture & Master Kamar** (Router, PDO, Layout Dasar, CRUD Kamar) | `feat/core-kamar` |
+| **2** | **Anggota 2** | *202410370110221* | **Relasi Bisnis & Modul Penghuni** (JOIN Query, Check-in/Checkout, Validasi NIK & Kontak) | `feat/penghuni-relasi` |
+| **3** | **Anggota 3** | *202410370110195* | **Dashboard Analytics, Filter & QA** (Ringkasan Statistik Omzet, Search Kamar, Error 404/422, Dokumentasi) | `feat/dashboard-polish` |
 
 ---
 
