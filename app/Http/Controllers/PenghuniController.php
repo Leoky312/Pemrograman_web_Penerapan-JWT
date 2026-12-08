@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Core\StorageService;
 use App\Repositories\KamarRepository;
 use App\Repositories\PenghuniRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Throwable;
 
 /**
  * PenghuniController - Mengatur alur logika Check-in, Checkout, dan Riwayat Penghuni
@@ -16,11 +18,16 @@ class PenghuniController extends Controller
 {
     private PenghuniRepository $penghuniRepo;
     private KamarRepository $kamarRepo;
+    private StorageService $storage;
 
-    public function __construct(?PenghuniRepository $repo = null, ?KamarRepository $kamarRepo = null)
-    {
+    public function __construct(
+        ?PenghuniRepository $repo = null,
+        ?KamarRepository $kamarRepo = null,
+        ?StorageService $storage = null
+    ) {
         $this->penghuniRepo = $repo ?? new PenghuniRepository();
         $this->kamarRepo = $kamarRepo ?? new KamarRepository();
+        $this->storage = $storage ?? new StorageService();
     }
 
     /**
@@ -101,18 +108,29 @@ class PenghuniController extends Controller
             $errors[] = 'Tanggal masuk wajib diisi.';
         }
 
-        if (!empty($errors)) {
-            return redirect('/penghuni/tambah')
-                ->with('flash_error', implode('<br>', $errors))
-                ->with('old_input', $request->all());
+        $fotoKtp = null;
+        if (empty($errors) && $request->hasFile('foto_ktp')) {
+            try {
+                $fotoKtp = $this->storage->store($request->file('foto_ktp'), 'ktp');
+            } catch (Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
         }
 
-        $success = $this->penghuniRepo->checkIn($kamarId, $namaLengkap, $noHp, $nik, $tglMasuk);
+        if (!empty($errors)) {
+            $this->storage->delete($fotoKtp);
+            return redirect('/penghuni/tambah')
+                ->with('flash_error', implode('<br>', $errors))
+                ->with('old_input', $request->except(['foto_ktp']));
+        }
+
+        $success = $this->penghuniRepo->checkIn($kamarId, $namaLengkap, $noHp, $nik, $tglMasuk, $fotoKtp);
 
         if (!$success) {
+            $this->storage->delete($fotoKtp);
             return redirect('/penghuni/tambah')
                 ->with('flash_error', 'Gagal memproses check-in. Kamar yang dipilih mungkin baru saja ditempati.')
-                ->with('old_input', $request->all());
+                ->with('old_input', $request->except(['foto_ktp']));
         }
 
         return redirect('/penghuni')

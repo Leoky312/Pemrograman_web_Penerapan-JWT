@@ -82,20 +82,29 @@ class KamarRepository
     /**
      * Menyimpan data kamar baru ke dalam database
      */
-    public function save(string $nomor, string $tipe, float $harga, ?string $fasilitas): bool
+    public function save(string $nomor, string $tipe, float $harga, ?string $fasilitas, ?string $fotoKamar = null): bool
     {
         $stmt = $this->db->prepare("
-            INSERT INTO kamar (nomor, tipe, harga, fasilitas, status)
-            VALUES (?, ?, ?, ?, 'tersedia')
+            INSERT INTO kamar (nomor, tipe, harga, fasilitas, foto_kamar, status)
+            VALUES (?, ?, ?, ?, ?, 'tersedia')
         ");
-        return $stmt->execute([$nomor, $tipe, $harga, $fasilitas]);
+        return $stmt->execute([$nomor, $tipe, $harga, $fasilitas, $fotoKamar]);
     }
 
     /**
      * Memperbarui data kamar yang sudah ada
      */
-    public function update(int $id, string $nomor, string $tipe, float $harga, ?string $fasilitas, ?string $status = null): bool
+    public function update(int $id, string $nomor, string $tipe, float $harga, ?string $fasilitas, ?string $status = null, ?string $fotoKamar = null): bool
     {
+        if ($status !== null && $fotoKamar !== null) {
+            $stmt = $this->db->prepare("
+                UPDATE kamar
+                SET nomor = ?, tipe = ?, harga = ?, fasilitas = ?, status = ?, foto_kamar = ?
+                WHERE id = ?
+            ");
+            return $stmt->execute([$nomor, $tipe, $harga, $fasilitas, $status, $fotoKamar, $id]);
+        }
+
         if ($status !== null) {
             $stmt = $this->db->prepare("
                 UPDATE kamar
@@ -103,6 +112,15 @@ class KamarRepository
                 WHERE id = ?
             ");
             return $stmt->execute([$nomor, $tipe, $harga, $fasilitas, $status, $id]);
+        }
+
+        if ($fotoKamar !== null) {
+            $stmt = $this->db->prepare("
+                UPDATE kamar
+                SET nomor = ?, tipe = ?, harga = ?, fasilitas = ?, foto_kamar = ?
+                WHERE id = ?
+            ");
+            return $stmt->execute([$nomor, $tipe, $harga, $fasilitas, $fotoKamar, $id]);
         }
 
         $stmt = $this->db->prepare("

@@ -22,7 +22,7 @@
                 <p class="text-muted small mb-0">Perbarui spesifikasi fasilitas, tarif sewa, tipe, atau status kamar.</p>
             </div>
 
-            <form method="POST" action="{{ url('/kamar/update/' . $kamar['id']) }}">
+            <form method="POST" action="{{ url('/kamar/update/' . $kamar['id']) }}" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="id" value="{{ $kamar['id'] }}">
 
@@ -58,6 +58,20 @@
                 <div class="mb-4">
                     <label for="fasilitas" class="form-label small fw-medium text-dark">Fasilitas Kamar</label>
                     <textarea class="form-control" id="fasilitas" name="fasilitas" rows="3">{{ $kamar['fasilitas'] ?? '' }}</textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="foto_kamar" class="form-label small fw-medium text-dark">Foto Kamar</label>
+                    @if (!empty($kamar['foto_kamar']))
+                        <div class="mb-2 d-flex align-items-center gap-3">
+                            <a href="{{ url('/files/' . $kamar['foto_kamar']) }}" target="_blank" title="Lihat foto kamar saat ini">
+                                <img src="{{ url('/files/' . $kamar['foto_kamar']) }}" alt="Foto Kamar {{ $kamar['nomor'] }}" style="width: 96px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1;">
+                            </a>
+                            <span class="small text-muted">Foto saat ini. Upload file baru di bawah jika ingin mengganti.</span>
+                        </div>
+                    @endif
+                    <input type="file" class="form-control" id="foto_kamar" name="foto_kamar" accept="image/jpeg,image/png,image/webp">
+                    <div class="form-text small text-muted">Opsional. Format JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.</div>
                 </div>
 
                 <div class="d-flex justify-content-end gap-2 pt-3 border-top">

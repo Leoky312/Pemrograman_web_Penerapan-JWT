@@ -58,6 +58,7 @@
             <thead>
                 <tr>
                     <th class="text-center" style="width: 60px;">No</th>
+                    <th style="width: 84px;">Foto</th>
                     <th>Nomor Kamar</th>
                     <th>Tipe</th>
                     <th>Harga Sewa / Bln</th>
@@ -69,7 +70,7 @@
             <tbody>
                 @if (empty($kamars))
                     <tr>
-                        <td colspan="7" class="text-center py-5 text-muted">
+                        <td colspan="8" class="text-center py-5 text-muted">
                             @if (!empty($keyword) || !empty($status))
                                 <p class="mb-2">Tidak ditemukan data kamar yang sesuai dengan kriteria filter.</p>
                                 <a href="{{ url('/kamar') }}" class="btn btn-sm btn-outline-secondary">
@@ -88,6 +89,15 @@
                     @foreach ($kamars as $kamar)
                         <tr>
                             <td class="text-center text-muted">{{ $no++ }}</td>
+                            <td>
+                                @if (!empty($kamar['foto_kamar']))
+                                    <a href="{{ url('/files/' . $kamar['foto_kamar']) }}" target="_blank" title="Lihat foto Kamar {{ $kamar['nomor'] }}">
+                                        <img src="{{ url('/files/' . $kamar['foto_kamar']) }}" alt="Foto Kamar {{ $kamar['nomor'] }}" style="width: 56px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #e2e8f0;">
+                                    </a>
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
                             <td>
                                 <strong class="text-dark">Kamar {{ $kamar['nomor'] }}</strong>
                             </td>

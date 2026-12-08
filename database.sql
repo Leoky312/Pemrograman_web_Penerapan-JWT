@@ -19,6 +19,7 @@ CREATE TABLE `kamar` (
     `tipe` VARCHAR(50) NOT NULL,
     `harga` DECIMAL(12, 2) NOT NULL,
     `fasilitas` TEXT NULL,
+    `foto_kamar` VARCHAR(255) NULL DEFAULT NULL,
     `status` ENUM('tersedia', 'terisi') NOT NULL DEFAULT 'tersedia',
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -43,6 +44,7 @@ CREATE TABLE `penghuni` (
     `nama_lengkap` VARCHAR(100) NOT NULL,
     `nik` VARCHAR(20) NOT NULL,
     `no_hp` VARCHAR(20) NOT NULL,
+    `foto_ktp` VARCHAR(255) NULL DEFAULT NULL,
     `tgl_masuk` DATE NOT NULL,
     `tgl_keluar` DATE NULL,
     `status_sewa` ENUM('aktif', 'selesai') NOT NULL DEFAULT 'aktif',

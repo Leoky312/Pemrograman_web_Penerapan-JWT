@@ -98,7 +98,7 @@ class PenghuniRepository
      * 2. Insert record baru ke tabel `penghuni`
      * 3. Update status kamar menjadi 'terisi'
      */
-    public function checkIn(int $kamarId, string $namaLengkap, string $noHp, string $nik, string $tglMasuk): bool
+    public function checkIn(int $kamarId, string $namaLengkap, string $noHp, string $nik, string $tglMasuk, ?string $fotoKtp = null): bool
     {
         $startedTransaction = !$this->db->inTransaction();
         try {
@@ -120,10 +120,10 @@ class PenghuniRepository
 
             // Simpan data penghuni baru
             $stmtPenghuni = $this->db->prepare("
-                INSERT INTO penghuni (kamar_id, nama_lengkap, no_hp, nik, tgl_masuk, status_sewa)
-                VALUES (?, ?, ?, ?, ?, 'aktif')
+                INSERT INTO penghuni (kamar_id, nama_lengkap, no_hp, nik, foto_ktp, tgl_masuk, status_sewa)
+                VALUES (?, ?, ?, ?, ?, ?, 'aktif')
             ");
-            $stmtPenghuni->execute([$kamarId, $namaLengkap, $noHp, $nik, $tglMasuk]);
+            $stmtPenghuni->execute([$kamarId, $namaLengkap, $noHp, $nik, $fotoKtp, $tglMasuk]);
 
             // Ubah status kamar menjadi 'terisi'
             $stmtKamar = $this->db->prepare("UPDATE kamar SET status = 'terisi' WHERE id = ?");

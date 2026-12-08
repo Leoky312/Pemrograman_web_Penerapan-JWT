@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PenghuniController;
 use Illuminate\Support\Facades\Route;
@@ -45,4 +46,8 @@ Route::middleware('jwt.auth:web')->group(function () {
     Route::post('/penghuni/tambah', [PenghuniController::class, 'store']);
     Route::post('/penghuni/checkout/{id}', [PenghuniController::class, 'checkout']);
     Route::post('/penghuni/checkout', [PenghuniController::class, 'checkout']);
+
+    // Rute Penyajian File Upload (Tugas Anggota 2 - File Storage)
+    Route::get('/files/{folder}/{filename}', [FileController::class, 'show'])
+        ->where(['folder' => 'kamar|ktp', 'filename' => '[A-Za-z0-9._-]+']);
 });
