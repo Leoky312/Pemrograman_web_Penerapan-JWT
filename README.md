@@ -1,5 +1,5 @@
 # Sistem Manajemen Kamar & Penghuni Kost (Kost Griya Mandiri)
-### Proyek Lanjutan Pemrograman Web — Laravel 13, JWT Auth, File Upload & File Storage, REST API
+### Proyek Pemrograman Web Laravel 13, JWT Auth, File Upload & File Storage, REST API
 
 Aplikasi web dan REST API manajemen kos berbasis **Laravel 13 (`PHP ^8.3`)** dengan arsitektur **MVC + Repository Pattern (PDO)**, autentikasi **JSON Web Token (JWT)** untuk Web & API, **File Upload & File Storage** untuk foto kamar dan foto KTP penghuni, serta endpoint **REST API JSON** terproteksi JWT.
 
@@ -70,8 +70,6 @@ Aplikasi web dan REST API manajemen kos berbasis **Laravel 13 (`PHP ^8.3`)** den
 ---
 
 ## 4. Dokumentasi Tampilan (Screenshot)
-
-> Pastikan file gambar berikut sudah disimpan di folder `docs/screenshots/` sebelum di-push ke GitHub agar tampil otomatis pada README:
 
 ### 1. Halaman Login & Register (JWT Web Auth)
 ![Halaman Login](docs/screenshots/01-login.png)
