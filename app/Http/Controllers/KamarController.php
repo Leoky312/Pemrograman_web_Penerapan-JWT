@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Core\StorageService;
 use App\Repositories\KamarRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Throwable;
 
 /**
  * KamarController - Mengatur alur logika CRUD Kamar
@@ -13,10 +15,12 @@ use Illuminate\View\View;
 class KamarController extends Controller
 {
     private KamarRepository $kamarRepo;
+    private StorageService $storage;
 
-    public function __construct(?KamarRepository $repo = null)
+    public function __construct(?KamarRepository $repo = null, ?StorageService $storage = null)
     {
         $this->kamarRepo = $repo ?? new KamarRepository();
+        $this->storage = $storage ?? new StorageService();
     }
 
     /**
@@ -83,13 +87,23 @@ class KamarController extends Controller
             $errors[] = 'Harga sewa harus berupa angka positif lebih dari 0.';
         }
 
-        if (!empty($errors)) {
-            return redirect('/kamar/tambah')
-                ->with('flash_error', implode('<br>', $errors))
-                ->with('old_input', $request->all());
+        $fotoKamar = null;
+        if (empty($errors) && $request->hasFile('foto_kamar')) {
+            try {
+                $fotoKamar = $this->storage->store($request->file('foto_kamar'), 'kamar');
+            } catch (Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
         }
 
-        $this->kamarRepo->save($nomor, $tipe, (float)$harga, $fasilitas);
+        if (!empty($errors)) {
+            $this->storage->delete($fotoKamar);
+            return redirect('/kamar/tambah')
+                ->with('flash_error', implode('<br>', $errors))
+                ->with('old_input', $request->except(['foto_kamar']));
+        }
+
+        $this->kamarRepo->save($nomor, $tipe, (float)$harga, $fasilitas, $fotoKamar);
 
         return redirect('/kamar')
             ->with('flash_success', 'Data Kamar <strong>' . htmlspecialchars($nomor) . '</strong> berhasil ditambahkan.');
@@ -155,12 +169,25 @@ class KamarController extends Controller
             $status = $kamar['status'];
         }
 
+        $newFotoKamar = null;
+        if (empty($errors) && $request->hasFile('foto_kamar')) {
+            try {
+                $newFotoKamar = $this->storage->store($request->file('foto_kamar'), 'kamar');
+            } catch (Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
+        }
+
         if (!empty($errors)) {
+            $this->storage->delete($newFotoKamar);
             return redirect('/kamar/edit/' . $kamarId)
                 ->with('flash_error', implode('<br>', $errors));
         }
 
-        $this->kamarRepo->update($kamarId, $nomor, $tipe, (float)$harga, $fasilitas, $status);
+        $updated = $this->kamarRepo->update($kamarId, $nomor, $tipe, (float)$harga, $fasilitas, $status, $newFotoKamar);
+        if ($updated && $newFotoKamar !== null && !empty($kamar['foto_kamar'])) {
+            $this->storage->delete($kamar['foto_kamar']);
+        }
 
         return redirect('/kamar')
             ->with('flash_success', 'Perubahan data Kamar <strong>' . htmlspecialchars($nomor) . '</strong> berhasil disimpan.');
@@ -185,7 +212,10 @@ class KamarController extends Controller
                 ->with('flash_error', 'Kamar <strong>' . htmlspecialchars($kamar['nomor']) . '</strong> tidak dapat dihapus karena status masih <strong>Terisi</strong>.');
         }
 
-        $this->kamarRepo->delete($kamarId);
+        $deleted = $this->kamarRepo->delete($kamarId);
+        if ($deleted && !empty($kamar['foto_kamar'])) {
+            $this->storage->delete($kamar['foto_kamar']);
+        }
 
         return redirect('/kamar')
             ->with('flash_success', 'Data Kamar <strong>' . htmlspecialchars($kamar['nomor']) . '</strong> berhasil dihapus.');

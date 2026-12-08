@@ -22,7 +22,7 @@
                 <p class="text-muted small mb-0">Isi kelengkapan data kamar kost di bawah ini secara akurat.</p>
             </div>
 
-            <form method="POST" action="{{ url('/kamar/simpan') }}">
+            <form method="POST" action="{{ url('/kamar/simpan') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-3">
                     <label for="nomor" class="form-label small fw-medium text-dark">Nomor Kamar <span class="text-danger">*</span></label>
@@ -50,6 +50,12 @@
                     <label for="fasilitas" class="form-label small fw-medium text-dark">Fasilitas Kamar</label>
                     <textarea class="form-control" id="fasilitas" name="fasilitas" rows="3" placeholder="Misal: Kasur busa, lemari pakaian, AC, kamar mandi dalam, Wi-Fi">{{ $old['fasilitas'] ?? '' }}</textarea>
                     <div class="form-text small text-muted">Rincian inventaris atau fasilitas yang disediakan dalam unit kamar.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="foto_kamar" class="form-label small fw-medium text-dark">Foto Kamar</label>
+                    <input type="file" class="form-control" id="foto_kamar" name="foto_kamar" accept="image/jpeg,image/png,image/webp">
+                    <div class="form-text small text-muted">Opsional. Format JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.</div>
                 </div>
 
                 <div class="d-flex justify-content-end gap-2 pt-3 border-top">

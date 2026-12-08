@@ -34,7 +34,7 @@
                     <a href="{{ url('/kamar/tambah') }}" class="btn btn-primary">Tambah Kamar Baru</a>
                 </div>
             @else
-                <form method="POST" action="{{ url('/penghuni/simpan') }}">
+                <form method="POST" action="{{ url('/penghuni/simpan') }}" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3">
                         <label for="nama_lengkap" class="form-label small fw-medium text-dark">Nama Lengkap Penghuni <span class="text-danger">*</span></label>
@@ -73,6 +73,12 @@
                             <input type="date" class="form-control" id="tgl_masuk" name="tgl_masuk" value="{{ $old['tgl_masuk'] ?? date('Y-m-d') }}" required>
                             <div class="form-text small text-muted">Tanggal awal penghuni mulai menempati kamar.</div>
                         </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="foto_ktp" class="form-label small fw-medium text-dark">Foto KTP Penghuni</label>
+                        <input type="file" class="form-control" id="foto_ktp" name="foto_ktp" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-text small text-muted">Opsional. Format JPG, PNG, atau WEBP dengan ukuran maksimal 2 MB.</div>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2 pt-3 border-top mt-4">

@@ -34,6 +34,7 @@
                     <th class="text-center" style="width: 50px;">No</th>
                     <th>Nama Penghuni</th>
                     <th>NIK</th>
+                    <th>Foto KTP</th>
                     <th>No. HP / WA</th>
                     <th>Kamar &amp; Tipe</th>
                     <th>Tarif Sewa</th>
@@ -45,7 +46,7 @@
             <tbody>
                 @if (empty($penghunis))
                     <tr>
-                        <td colspan="9" class="text-center py-5 text-muted">
+                        <td colspan="10" class="text-center py-5 text-muted">
                             <p class="mb-2">Saat ini belum ada penghuni yang aktif menempati kamar.</p>
                             <a href="{{ url('/penghuni/tambah') }}" class="btn btn-sm btn-outline-primary">
                                 Daftarkan Check-in Pertama
@@ -62,6 +63,16 @@
                             </td>
                             <td>
                                 <code class="text-secondary small" style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">{{ $p['nik'] }}</code>
+                            </td>
+                            <td>
+                                @if (!empty($p['foto_ktp']))
+                                    <a href="{{ url('/files/' . $p['foto_ktp']) }}" target="_blank" class="d-inline-flex align-items-center gap-2 text-decoration-none" title="Lihat Foto KTP {{ $p['nama_lengkap'] }}">
+                                        <img src="{{ url('/files/' . $p['foto_ktp']) }}" alt="KTP {{ $p['nama_lengkap'] }}" style="width: 48px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1;">
+                                        <span class="small text-primary">Lihat</span>
+                                    </a>
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
                             </td>
                             <td>
                                 <span class="text-secondary">{{ $p['no_hp'] }}</span>
