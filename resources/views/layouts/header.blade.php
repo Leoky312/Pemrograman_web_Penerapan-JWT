@@ -128,8 +128,6 @@
                     <a class="nav-link px-3 {{ $isDashboard ? 'active fw-semibold text-primary' : '' }}" href="{{ url('/') }}">Dashboard</a>
                     <a class="nav-link px-3 {{ $isKamar ? 'active fw-semibold text-primary' : '' }}" href="{{ url('/kamar') }}">Daftar Kamar</a>
                     <a class="nav-link px-3 {{ $isPenghuni ? 'active fw-semibold text-primary' : '' }}" href="{{ url('/penghuni') }}">Data Penghuni</a>
-                    <a class="btn btn-outline-primary btn-sm ms-lg-2" href="{{ url('/penghuni/tambah') }}">Check-in</a>
-                    <a class="btn btn-primary btn-sm ms-1" href="{{ url('/kamar/tambah') }}">Tambah Kamar</a>
                     <div class="d-flex align-items-center gap-2 ms-lg-3 ps-lg-3 border-lg-start mt-2 mt-lg-0">
                         <span class="badge bg-light text-dark border fw-medium px-2 py-1" style="font-size: 0.8rem;">
                             {{ $currentUser['name'] ?? 'Pengguna' }}
